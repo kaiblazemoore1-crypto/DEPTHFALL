@@ -7,7 +7,7 @@ DEPTHFALL is an original first-person horror-survival prototype set inside an ab
 Open `index.html` from a secure web host (HTTPS is required for WebXR). The project uses Three.js from jsDelivr, so an internet connection is needed.
 
 - **Desktop:** WASD / arrow keys to move, mouse to look, E to interact.
-- **Mobile:** drag on the scene to look; use the on-screen directional controls; get close to an object and press E (keyboard not available on most phones yet — interaction prompt is shown).
+- **Mobile:** drag on the scene to look; use the on-screen directional controls; when the INTERACT button appears near the key or elevator, tap it.
 - **Meta Quest:** open the HTTPS page in the Quest Browser and press **ENTER VR**. WebXR immersive mode requires a compatible browser and headset permission. Move your controllers to pull yourself forward; movement support is an early prototype.
 
 ## Current prototype
