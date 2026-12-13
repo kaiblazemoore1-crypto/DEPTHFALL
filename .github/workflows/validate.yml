@@ -1,0 +1,30 @@
+name: Validate DEPTHFALL
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check game module syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text()
+          match = re.search(r'<script type="module">(.*?)</script>', html, re.S)
+          if not match:
+              raise SystemExit("Game module script not found")
+          Path("/tmp/depthfall.mjs").write_text(match.group(1))
+          required = ["ENTER VR", "Find the access key", "INTERACT", "monster"]
+          missing = [item for item in required if item.lower() not in html.lower()]
+          if missing:
+              raise SystemExit("Missing expected game features: " + ", ".join(missing))
+          PY
+          node --check /tmp/depthfall.mjs
